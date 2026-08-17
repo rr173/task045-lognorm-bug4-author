@@ -179,8 +179,8 @@ func (s *Service) Ingest(lines []string, now time.Time) IngestResult {
 			res.Errors = append(res.Errors, IngestError{Line: i + 1, Error: err.Error()})
 			continue
 		}
-		s.seq++
 		s.mu.Lock()
+		s.seq++
 		rec.seq = s.seq
 		rec.ID = fmt.Sprintf("log-%06d", s.seq)
 		s.records = append(s.records, rec)
